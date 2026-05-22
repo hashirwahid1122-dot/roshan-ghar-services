@@ -1,0 +1,138 @@
+import { createFileRoute, useNavigate, useParams } from "@tanstack/react-router";
+import { useState } from "react";
+import { Shell } from "@/components/Shell";
+import { TopBar } from "@/components/TopBar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { getCategory, getProvider } from "@/lib/data";
+import { actions, useStore } from "@/lib/store";
+import { toast } from "sonner";
+import { MapPin, Wallet, CheckCircle2, Banknote, CreditCard } from "lucide-react";
+
+export const Route = createFileRoute("/book/$providerId")({ component: BookPage });
+
+const slots = ["ASAP", "Today 5 PM", "Today 7 PM", "Tomorrow 10 AM", "Tomorrow 2 PM", "Sat 11 AM"];
+const payments = [
+  { id: "cash", label: "Cash on completion", icon: Banknote },
+  { id: "easypaisa", label: "Easypaisa", icon: Wallet },
+  { id: "jazzcash", label: "JazzCash", icon: Wallet },
+  { id: "card", label: "Debit / Credit Card", icon: CreditCard },
+] as const;
+
+function BookPage() {
+  const { providerId } = useParams({ from: "/book/$providerId" });
+  const p = getProvider(providerId);
+  const user = useStore((s) => s.user);
+  const navigate = useNavigate();
+  const [slot, setSlot] = useState(slots[0]);
+  const [address, setAddress] = useState(user?.city ? `House ___, Street ___, ${user.city}` : "");
+  const [notes, setNotes] = useState("");
+  const [pay, setPay] = useState<typeof payments[number]["id"]>("cash");
+  const [promo, setPromo] = useState("");
+
+  if (!p) return <Shell><TopBar title="Not found" /></Shell>;
+  const cat = getCategory(p.categoryId)!;
+  const visitFee = 200;
+  const discount = promo.toUpperCase() === "FIRST200" ? 200 : 0;
+  const total = p.priceFrom + visitFee - discount;
+
+  const confirm = () => {
+    if (!user) { toast.error("Please login first"); navigate({ to: "/login" }); return; }
+    if (address.trim().length < 8) return toast.error("Add a complete address");
+    const order = actions.createOrder({
+      providerId: p.id, categoryId: p.categoryId, scheduledAt: slot,
+      address, notes, payment: pay, total,
+    });
+    toast.success("Booking confirmed!");
+    navigate({ to: "/track/$orderId", params: { orderId: order.id } });
+  };
+
+  return (
+    <Shell hideNav>
+      <TopBar title="Book service" back={`/provider/${p.id}`} />
+      <div className="px-4 pt-4 pb-36">
+        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `${cat.color}1a` }}>
+            <cat.icon className="h-5 w-5" style={{ color: cat.color }} />
+          </span>
+          <div>
+            <p className="text-sm font-semibold">{cat.name}</p>
+            <p className="text-xs text-muted-foreground">{p.name} · Rs {p.priceFrom}+</p>
+          </div>
+        </div>
+
+        <Section title="When?">
+          <div className="flex flex-wrap gap-2">
+            {slots.map((s) => (
+              <button key={s} onClick={() => setSlot(s)}
+                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${slot === s ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+                {s}
+              </button>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Address">
+          <div className="flex items-start gap-2 rounded-2xl border border-border bg-card p-3">
+            <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+            <Textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className="resize-none border-0 p-0 shadow-none focus-visible:ring-0" placeholder="House, street, area, landmark" />
+          </div>
+        </Section>
+
+        <Section title="Notes (optional)">
+          <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="Describe the issue..." />
+        </Section>
+
+        <Section title="Promo code">
+          <div className="flex gap-2">
+            <Input value={promo} onChange={(e) => setPromo(e.target.value.toUpperCase())} placeholder="FIRST200" />
+            <Button variant="secondary" onClick={() => toast.success(discount ? `Applied: -Rs ${discount}` : "Try FIRST200")}>Apply</Button>
+          </div>
+        </Section>
+
+        <Section title="Payment method">
+          <div className="space-y-2">
+            {payments.map((m) => (
+              <button key={m.id} onClick={() => setPay(m.id)}
+                className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left text-sm transition ${pay === m.id ? "border-primary bg-primary/5" : "border-border bg-card"}`}>
+                <m.icon className="h-4 w-4 text-primary" />
+                <span className="flex-1 font-medium">{m.label}</span>
+                {pay === m.id && <CheckCircle2 className="h-4 w-4 text-primary" />}
+              </button>
+            ))}
+          </div>
+        </Section>
+
+        <div className="mt-5 rounded-2xl border border-border bg-card p-4 text-sm">
+          <Row label="Service" value={`Rs ${p.priceFrom}`} />
+          <Row label="Visit fee" value={`Rs ${visitFee}`} />
+          {discount > 0 && <Row label={`Promo ${promo}`} value={`- Rs ${discount}`} green />}
+          <div className="my-2 border-t border-border" />
+          <Row label="Total" value={`Rs ${total}`} bold />
+        </div>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-border bg-background/95 p-3 backdrop-blur">
+        <Button size="lg" className="w-full" onClick={confirm}>Confirm Booking · Rs {total}</Button>
+      </div>
+    </Shell>
+  );
+}
+
+function Section({ title, children }: any) {
+  return (
+    <div className="mt-5">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</p>
+      {children}
+    </div>
+  );
+}
+function Row({ label, value, bold, green }: { label: string; value: string; bold?: boolean; green?: boolean }) {
+  return (
+    <div className="flex items-center justify-between py-0.5">
+      <span className={bold ? "font-semibold" : "text-muted-foreground"}>{label}</span>
+      <span className={`${bold ? "text-base font-bold" : ""} ${green ? "text-primary" : ""}`}>{value}</span>
+    </div>
+  );
+}
