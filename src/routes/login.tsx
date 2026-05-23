@@ -49,6 +49,9 @@ function Login() {
               <ShieldCheck className="h-3 w-3" /> By continuing you agree to our Terms & Privacy
             </p>
             <p className="mt-6 text-center text-sm text-muted-foreground">
+              New here? <a href="/signup" className="font-medium text-primary">Create an account</a>
+            </p>
+            <p className="mt-2 text-center text-sm text-muted-foreground">
               Are you a service professional? <a href="/worker/login" className="font-medium text-primary">Worker login</a>
             </p>
           </>

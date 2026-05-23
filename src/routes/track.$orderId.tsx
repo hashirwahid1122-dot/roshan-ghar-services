@@ -3,8 +3,9 @@ import { Shell } from "@/components/Shell";
 import { TopBar } from "@/components/TopBar";
 import { getCategory, getProvider } from "@/lib/data";
 import { actions, useStore } from "@/lib/store";
-import { Phone, MessageCircle, MapPin, CheckCircle2, Circle } from "lucide-react";
+import { Phone, MessageCircle, MapPin, CheckCircle2, Circle, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { GoogleMapView, navigateTo } from "@/components/GoogleMap";
 
 export const Route = createFileRoute("/track/$orderId")({ component: TrackPage });
 
@@ -25,28 +26,28 @@ function TrackPage() {
   const cat = getCategory(o.categoryId)!;
   const currentStep = order[o.status];
 
+  // Worker position simulated 1km north of customer
+  const customer = o.lat && o.lng ? { lat: o.lat, lng: o.lng } : null;
+  const worker = customer ? { lat: customer.lat + 0.01, lng: customer.lng + 0.005 } : null;
+
   return (
     <Shell hideNav>
       <TopBar title={`Order ${o.id}`} back="/orders" />
 
-      {/* Map mock */}
-      <div className="relative h-56 overflow-hidden bg-gradient-to-br from-emerald-50 to-green-100 dark:from-emerald-950 dark:to-green-900">
-        <svg className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 400 200" fill="none">
-          <path d="M0 120 Q100 60 200 110 T400 90" stroke="currentColor" className="text-primary" strokeWidth="3" strokeDasharray="6 4" />
-          <circle cx="60" cy="130" r="6" className="fill-primary" />
-          <circle cx="340" cy="80" r="8" className="fill-destructive" />
-        </svg>
-        <div className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium">
-          ETA {Math.max(5, p.etaMin - 5)}–{p.etaMin} min
+      {customer && worker ? (
+        <div className="relative">
+          <GoogleMapView route={{ from: worker, to: customer }} height={220} />
+          <div className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium shadow">
+            ETA {Math.max(5, p.etaMin - 5)}–{p.etaMin} min
+          </div>
         </div>
-        <div className="absolute right-3 top-3 flex h-3 w-3 items-center justify-center">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+      ) : (
+        <div className="relative h-44 bg-gradient-to-br from-emerald-50 to-green-100 dark:from-emerald-950 dark:to-green-900">
+          <div className="absolute inset-0 flex items-center justify-center text-xs text-muted-foreground">Live map (no location set)</div>
         </div>
-      </div>
+      )}
 
       <div className="px-4 pt-4">
-        {/* Provider card */}
         <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-base font-semibold text-primary">
             {p.name.split(" ").map((n) => n[0]).join("")}
@@ -55,11 +56,16 @@ function TrackPage() {
             <p className="truncate text-sm font-semibold">{p.name}</p>
             <p className="truncate text-xs text-muted-foreground">{cat.name} · ⭐ {p.rating}</p>
           </div>
-          <button className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Phone className="h-4 w-4" /></button>
+          <a href={`tel:${o.customerPhone ?? ""}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Phone className="h-4 w-4" /></a>
           <Link to="/chat/$orderId" params={{ orderId: o.id }} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"><MessageCircle className="h-4 w-4" /></Link>
         </div>
 
-        {/* Timeline */}
+        {customer && (
+          <Button className="mt-3 w-full" onClick={() => navigateTo(customer)}>
+            <Navigation className="mr-2 h-4 w-4" /> Open in Google Maps
+          </Button>
+        )}
+
         <div className="mt-5 rounded-2xl border border-border bg-card p-4">
           {steps.map((s, i) => {
             const done = i <= currentStep;
@@ -78,13 +84,11 @@ function TrackPage() {
           })}
         </div>
 
-        {/* Address */}
         <div className="mt-3 flex items-start gap-2 rounded-2xl border border-border bg-card p-3 text-sm">
           <MapPin className="mt-0.5 h-4 w-4 text-primary" />
           <p>{o.address}</p>
         </div>
 
-        {/* Summary */}
         <div className="mt-3 rounded-2xl border border-border bg-card p-4 text-sm">
           <div className="flex justify-between"><span className="text-muted-foreground">Payment</span><span className="font-medium capitalize">{o.payment}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">Scheduled</span><span className="font-medium">{o.scheduledAt}</span></div>

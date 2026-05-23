@@ -9,21 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PaymentMethodsRouteImport } from './routes/payment-methods'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as EmergencyRouteImport } from './routes/emergency'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AddressesRouteImport } from './routes/addresses'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkerIndexRouteImport } from './routes/worker.index'
 import { Route as WorkerSignupRouteImport } from './routes/worker.signup'
+import { Route as WorkerPendingRouteImport } from './routes/worker.pending'
 import { Route as WorkerLoginRouteImport } from './routes/worker.login'
+import { Route as WorkerJobsRouteImport } from './routes/worker.jobs'
+import { Route as WorkerEarningsRouteImport } from './routes/worker.earnings'
 import { Route as TrackOrderIdRouteImport } from './routes/track.$orderId'
 import { Route as ServicesCategoryRouteImport } from './routes/services.$category'
 import { Route as ProviderIdRouteImport } from './routes/provider.$id'
 import { Route as ChatOrderIdRouteImport } from './routes/chat.$orderId'
 import { Route as BookProviderIdRouteImport } from './routes/book.$providerId'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -34,9 +48,19 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PaymentMethodsRoute = PaymentMethodsRouteImport.update({
+  id: '/payment-methods',
+  path: '/payment-methods',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -44,9 +68,24 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmergencyRoute = EmergencyRouteImport.update({
   id: '/emergency',
   path: '/emergency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddressesRoute = AddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -64,9 +103,24 @@ const WorkerSignupRoute = WorkerSignupRouteImport.update({
   path: '/worker/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkerPendingRoute = WorkerPendingRouteImport.update({
+  id: '/worker/pending',
+  path: '/worker/pending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkerLoginRoute = WorkerLoginRouteImport.update({
   id: '/worker/login',
   path: '/worker/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerJobsRoute = WorkerJobsRouteImport.update({
+  id: '/worker/jobs',
+  path: '/worker/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerEarningsRoute = WorkerEarningsRouteImport.update({
+  id: '/worker/earnings',
+  path: '/worker/earnings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackOrderIdRoute = TrackOrderIdRouteImport.update({
@@ -97,50 +151,77 @@ const BookProviderIdRoute = BookProviderIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
   '/emergency': typeof EmergencyRoute
+  '/favorites': typeof FavoritesRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
+  '/payment-methods': typeof PaymentMethodsRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/earnings': typeof WorkerEarningsRoute
+  '/worker/jobs': typeof WorkerJobsRoute
   '/worker/login': typeof WorkerLoginRoute
+  '/worker/pending': typeof WorkerPendingRoute
   '/worker/signup': typeof WorkerSignupRoute
   '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
   '/emergency': typeof EmergencyRoute
+  '/favorites': typeof FavoritesRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
+  '/payment-methods': typeof PaymentMethodsRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/earnings': typeof WorkerEarningsRoute
+  '/worker/jobs': typeof WorkerJobsRoute
   '/worker/login': typeof WorkerLoginRoute
+  '/worker/pending': typeof WorkerPendingRoute
   '/worker/signup': typeof WorkerSignupRoute
   '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
   '/emergency': typeof EmergencyRoute
+  '/favorites': typeof FavoritesRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
+  '/payment-methods': typeof PaymentMethodsRoute
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/earnings': typeof WorkerEarningsRoute
+  '/worker/jobs': typeof WorkerJobsRoute
   '/worker/login': typeof WorkerLoginRoute
+  '/worker/pending': typeof WorkerPendingRoute
   '/worker/signup': typeof WorkerSignupRoute
   '/worker/': typeof WorkerIndexRoute
 }
@@ -148,72 +229,115 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/addresses'
+    | '/admin'
     | '/emergency'
+    | '/favorites'
     | '/login'
+    | '/notifications'
     | '/orders'
+    | '/payment-methods'
     | '/profile'
     | '/search'
+    | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/earnings'
+    | '/worker/jobs'
     | '/worker/login'
+    | '/worker/pending'
     | '/worker/signup'
     | '/worker/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/addresses'
+    | '/admin'
     | '/emergency'
+    | '/favorites'
     | '/login'
+    | '/notifications'
     | '/orders'
+    | '/payment-methods'
     | '/profile'
     | '/search'
+    | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/earnings'
+    | '/worker/jobs'
     | '/worker/login'
+    | '/worker/pending'
     | '/worker/signup'
     | '/worker'
   id:
     | '__root__'
     | '/'
+    | '/addresses'
+    | '/admin'
     | '/emergency'
+    | '/favorites'
     | '/login'
+    | '/notifications'
     | '/orders'
+    | '/payment-methods'
     | '/profile'
     | '/search'
+    | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/earnings'
+    | '/worker/jobs'
     | '/worker/login'
+    | '/worker/pending'
     | '/worker/signup'
     | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AddressesRoute: typeof AddressesRoute
+  AdminRoute: typeof AdminRoute
   EmergencyRoute: typeof EmergencyRoute
+  FavoritesRoute: typeof FavoritesRoute
   LoginRoute: typeof LoginRoute
+  NotificationsRoute: typeof NotificationsRoute
   OrdersRoute: typeof OrdersRoute
+  PaymentMethodsRoute: typeof PaymentMethodsRoute
   ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
+  SignupRoute: typeof SignupRoute
   BookProviderIdRoute: typeof BookProviderIdRoute
   ChatOrderIdRoute: typeof ChatOrderIdRoute
   ProviderIdRoute: typeof ProviderIdRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
   TrackOrderIdRoute: typeof TrackOrderIdRoute
+  WorkerEarningsRoute: typeof WorkerEarningsRoute
+  WorkerJobsRoute: typeof WorkerJobsRoute
   WorkerLoginRoute: typeof WorkerLoginRoute
+  WorkerPendingRoute: typeof WorkerPendingRoute
   WorkerSignupRoute: typeof WorkerSignupRoute
   WorkerIndexRoute: typeof WorkerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -228,11 +352,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/payment-methods': {
+      id: '/payment-methods'
+      path: '/payment-methods'
+      fullPath: '/payment-methods'
+      preLoaderRoute: typeof PaymentMethodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orders': {
       id: '/orders'
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -242,11 +380,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/emergency': {
       id: '/emergency'
       path: '/emergency'
       fullPath: '/emergency'
       preLoaderRoute: typeof EmergencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/addresses': {
+      id: '/addresses'
+      path: '/addresses'
+      fullPath: '/addresses'
+      preLoaderRoute: typeof AddressesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -270,11 +429,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/worker/pending': {
+      id: '/worker/pending'
+      path: '/worker/pending'
+      fullPath: '/worker/pending'
+      preLoaderRoute: typeof WorkerPendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/worker/login': {
       id: '/worker/login'
       path: '/worker/login'
       fullPath: '/worker/login'
       preLoaderRoute: typeof WorkerLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/jobs': {
+      id: '/worker/jobs'
+      path: '/worker/jobs'
+      fullPath: '/worker/jobs'
+      preLoaderRoute: typeof WorkerJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/earnings': {
+      id: '/worker/earnings'
+      path: '/worker/earnings'
+      fullPath: '/worker/earnings'
+      preLoaderRoute: typeof WorkerEarningsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track/$orderId': {
@@ -317,30 +497,29 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AddressesRoute: AddressesRoute,
+  AdminRoute: AdminRoute,
   EmergencyRoute: EmergencyRoute,
+  FavoritesRoute: FavoritesRoute,
   LoginRoute: LoginRoute,
+  NotificationsRoute: NotificationsRoute,
   OrdersRoute: OrdersRoute,
+  PaymentMethodsRoute: PaymentMethodsRoute,
   ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
+  SignupRoute: SignupRoute,
   BookProviderIdRoute: BookProviderIdRoute,
   ChatOrderIdRoute: ChatOrderIdRoute,
   ProviderIdRoute: ProviderIdRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
   TrackOrderIdRoute: TrackOrderIdRoute,
+  WorkerEarningsRoute: WorkerEarningsRoute,
+  WorkerJobsRoute: WorkerJobsRoute,
   WorkerLoginRoute: WorkerLoginRoute,
+  WorkerPendingRoute: WorkerPendingRoute,
   WorkerSignupRoute: WorkerSignupRoute,
   WorkerIndexRoute: WorkerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
