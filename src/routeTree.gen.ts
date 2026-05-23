@@ -15,6 +15,9 @@ import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as EmergencyRouteImport } from './routes/emergency'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkerIndexRouteImport } from './routes/worker.index'
+import { Route as WorkerSignupRouteImport } from './routes/worker.signup'
+import { Route as WorkerLoginRouteImport } from './routes/worker.login'
 import { Route as TrackOrderIdRouteImport } from './routes/track.$orderId'
 import { Route as ServicesCategoryRouteImport } from './routes/services.$category'
 import { Route as ProviderIdRouteImport } from './routes/provider.$id'
@@ -49,6 +52,21 @@ const EmergencyRoute = EmergencyRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/worker/',
+  path: '/worker/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerSignupRoute = WorkerSignupRouteImport.update({
+  id: '/worker/signup',
+  path: '/worker/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerLoginRoute = WorkerLoginRouteImport.update({
+  id: '/worker/login',
+  path: '/worker/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackOrderIdRoute = TrackOrderIdRouteImport.update({
@@ -89,6 +107,9 @@ export interface FileRoutesByFullPath {
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/login': typeof WorkerLoginRoute
+  '/worker/signup': typeof WorkerSignupRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +123,9 @@ export interface FileRoutesByTo {
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/login': typeof WorkerLoginRoute
+  '/worker/signup': typeof WorkerSignupRoute
+  '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +140,9 @@ export interface FileRoutesById {
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
+  '/worker/login': typeof WorkerLoginRoute
+  '/worker/signup': typeof WorkerSignupRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +158,9 @@ export interface FileRouteTypes {
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/login'
+    | '/worker/signup'
+    | '/worker/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +174,9 @@ export interface FileRouteTypes {
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/login'
+    | '/worker/signup'
+    | '/worker'
   id:
     | '__root__'
     | '/'
@@ -157,6 +190,9 @@ export interface FileRouteTypes {
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
+    | '/worker/login'
+    | '/worker/signup'
+    | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +207,9 @@ export interface RootRouteChildren {
   ProviderIdRoute: typeof ProviderIdRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
   TrackOrderIdRoute: typeof TrackOrderIdRoute
+  WorkerLoginRoute: typeof WorkerLoginRoute
+  WorkerSignupRoute: typeof WorkerSignupRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -215,6 +254,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/': {
+      id: '/worker/'
+      path: '/worker'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/signup': {
+      id: '/worker/signup'
+      path: '/worker/signup'
+      fullPath: '/worker/signup'
+      preLoaderRoute: typeof WorkerSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/login': {
+      id: '/worker/login'
+      path: '/worker/login'
+      fullPath: '/worker/login'
+      preLoaderRoute: typeof WorkerLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track/$orderId': {
@@ -267,6 +327,9 @@ const rootRouteChildren: RootRouteChildren = {
   ProviderIdRoute: ProviderIdRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
   TrackOrderIdRoute: TrackOrderIdRoute,
+  WorkerLoginRoute: WorkerLoginRoute,
+  WorkerSignupRoute: WorkerSignupRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
