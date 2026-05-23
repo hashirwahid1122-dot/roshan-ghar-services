@@ -4,7 +4,7 @@ import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { actions, useGeolocation as _ } from "@/lib/store";
+import { actions } from "@/lib/store";
 import { useGeolocation } from "@/components/GoogleMap";
 import { toast } from "sonner";
 import { ShieldCheck, MapPin } from "lucide-react";

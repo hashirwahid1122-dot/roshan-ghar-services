@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { getCategory, getProvider } from "@/lib/data";
 import { actions, useStore } from "@/lib/store";
 import { toast } from "sonner";
-import { MapPin, Wallet, CheckCircle2, Banknote, CreditCard } from "lucide-react";
+import { Wallet, CheckCircle2, Banknote, CreditCard, MapPin as MapPinIcon } from "lucide-react";
+import { AddressPicker } from "@/components/AddressPicker";
 
 export const Route = createFileRoute("/book/$providerId")({ component: BookPage });
 
@@ -26,7 +27,13 @@ function BookPage() {
   const user = useStore((s) => s.user);
   const navigate = useNavigate();
   const [slot, setSlot] = useState(slots[0]);
-  const [address, setAddress] = useState(user?.city ? `House ___, Street ___, ${user.city}` : "");
+  const initialAddr = user?.addresses[0];
+  const [picked, setPicked] = useState<{ address: string; lat?: number; lng?: number }>({
+    address: initialAddr?.line ?? "",
+    lat: initialAddr?.lat,
+    lng: initialAddr?.lng,
+  });
+  const [savedId, setSavedId] = useState<string | null>(initialAddr?.id ?? null);
   const [notes, setNotes] = useState("");
   const [pay, setPay] = useState<typeof payments[number]["id"]>("cash");
   const [promo, setPromo] = useState("");
@@ -39,10 +46,11 @@ function BookPage() {
 
   const confirm = () => {
     if (!user) { toast.error("Please login first"); navigate({ to: "/login" }); return; }
-    if (address.trim().length < 8) return toast.error("Add a complete address");
+    if (picked.address.trim().length < 6) return toast.error("Set a valid address");
     const order = actions.createOrder({
       providerId: p.id, categoryId: p.categoryId, scheduledAt: slot,
-      address, notes, payment: pay, total,
+      address: picked.address, lat: picked.lat, lng: picked.lng,
+      notes, payment: pay, total,
     });
     toast.success("Booking confirmed!");
     navigate({ to: "/track/$orderId", params: { orderId: order.id } });
@@ -74,10 +82,21 @@ function BookPage() {
         </Section>
 
         <Section title="Address">
-          <div className="flex items-start gap-2 rounded-2xl border border-border bg-card p-3">
-            <MapPin className="mt-0.5 h-4 w-4 text-primary" />
-            <Textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className="resize-none border-0 p-0 shadow-none focus-visible:ring-0" placeholder="House, street, area, landmark" />
-          </div>
+          {user && user.addresses.length > 0 && (
+            <div className="mb-3 flex flex-wrap gap-2">
+              {user.addresses.map((a) => (
+                <button key={a.id} onClick={() => { setSavedId(a.id); setPicked({ address: a.line, lat: a.lat, lng: a.lng }); }}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${savedId === a.id ? "border-primary bg-primary/10" : "border-border bg-card"}`}>
+                  <MapPinIcon className="h-3 w-3" /> {a.label}
+                </button>
+              ))}
+              <button onClick={() => setSavedId(null)}
+                className={`rounded-full border px-3 py-1.5 text-xs font-medium ${savedId === null ? "border-primary bg-primary/10" : "border-border bg-card"}`}>
+                + New
+              </button>
+            </div>
+          )}
+          {savedId === null && <AddressPicker value={picked} onChange={(v) => setPicked(v)} />}
         </Section>
 
         <Section title="Notes (optional)">
