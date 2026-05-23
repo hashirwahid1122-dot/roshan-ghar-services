@@ -48,6 +48,9 @@ function Login() {
             <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
               <ShieldCheck className="h-3 w-3" /> By continuing you agree to our Terms & Privacy
             </p>
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              Are you a service professional? <a href="/worker/login" className="font-medium text-primary">Worker login</a>
+            </p>
           </>
         ) : (
           <>
