@@ -126,11 +126,21 @@ export function useGeolocation() {
   const [pos, setPos] = useState<LatLng | null>(null);
   const [error, setError] = useState<string | null>(null);
   const get = () => new Promise<LatLng>((resolve, reject) => {
-    if (!navigator.geolocation) { reject(new Error("Geolocation unsupported")); return; }
+    if (!navigator.geolocation) { reject(new Error("Geolocation is not supported on this device")); return; }
+    const ok = (g: GeolocationPosition) => {
+      const p = { lat: g.coords.latitude, lng: g.coords.longitude };
+      setPos(p); resolve(p);
+    };
+    // Try high-accuracy first (GPS on phones), fall back to low-accuracy (network/wifi)
+    // which is far more reliable on mobile browsers when GPS lock is slow.
     navigator.geolocation.getCurrentPosition(
-      (g) => { const p = { lat: g.coords.latitude, lng: g.coords.longitude }; setPos(p); resolve(p); },
-      (e) => { setError(e.message); reject(e); },
-      { enableHighAccuracy: true, timeout: 8000 },
+      ok,
+      () => navigator.geolocation.getCurrentPosition(
+        ok,
+        (e) => { setError(e.message); reject(e); },
+        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+      ),
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 },
     );
   });
   return { pos, error, get };
