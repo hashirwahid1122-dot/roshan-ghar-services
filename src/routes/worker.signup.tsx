@@ -270,19 +270,64 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 function Uploader({ label, preview, onChange, icon: Icon = Upload }: { label: string; preview?: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; icon?: any }) {
+  const [open, setOpen] = useState(false);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const galleryRef = useRef<HTMLInputElement>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    onChange(e);
+    setOpen(false);
+    // reset so picking the same file again still fires change
+    e.target.value = "";
+  };
+
   return (
-    <label className="block">
+    <div className="block">
       <span className="mb-1.5 block text-xs font-medium">{label}</span>
-      <div className="relative flex h-28 cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-border bg-muted">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="relative flex h-28 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-border bg-muted"
+      >
         {preview ? <img src={preview} className="h-full w-full object-cover" alt="" /> : (
           <div className="flex flex-col items-center text-muted-foreground">
             <Icon className="h-5 w-5" />
-            <span className="mt-1 text-[11px]">Upload</span>
+            <span className="mt-1 text-[11px]">Tap to add</span>
           </div>
         )}
-        <input type="file" accept="image/*" capture="environment" className="absolute inset-0 cursor-pointer opacity-0" onChange={onChange} />
-      </div>
-    </label>
+      </button>
+
+      {/* Hidden inputs — one for camera, one for gallery */}
+      <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleChange} />
+      <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={handleChange} />
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-xs rounded-2xl">
+          <DialogHeader><DialogTitle className="text-base">Add {label.toLowerCase()}</DialogTitle></DialogHeader>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => cameraRef.current?.click()}
+              className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4 hover:bg-muted"
+            >
+              <Camera className="h-6 w-6 text-primary" />
+              <span className="text-xs font-medium">Take photo</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => galleryRef.current?.click()}
+              className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4 hover:bg-muted"
+            >
+              <ImageIcon className="h-6 w-6 text-primary" />
+              <span className="text-xs font-medium">Choose file</span>
+            </button>
+          </div>
+          {preview && (
+            <p className="text-center text-[11px] text-muted-foreground">Picking a new file will replace the current one.</p>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 
