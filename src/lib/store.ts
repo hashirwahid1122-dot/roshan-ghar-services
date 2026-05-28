@@ -247,8 +247,6 @@ export const actions = {
 
   // ---- ORDERS ----
   createOrder: (o: Omit<Order, "id" | "createdAt" | "status"> & { status?: Order["status"] }): Order => {
-    // If the booked "provider" id matches a registered worker, route directly to them.
-    const targetWorker = state.workers.find((w) => w.id === o.providerId);
     const order: Order = {
       ...o,
       id: uid("KC"),
@@ -256,18 +254,13 @@ export const actions = {
       status: o.status ?? "pending",
       customerName: state.user?.name,
       customerPhone: state.user?.phone,
-      workerId: targetWorker ? targetWorker.id : o.workerId,
     };
     store.set((s) => ({
       orders: [order, ...s.orders],
       notifications: [{ id: uid("N"), title: "Booking received", body: `Order ${order.id} created`, createdAt: new Date().toISOString(), read: false }, ...s.notifications],
     }));
-    // Only auto-progress demo bookings (seed providers). Real worker bookings
-    // wait for the worker to accept/reject from their Jobs tab.
-    if (!targetWorker) {
-      setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
-      setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
-    }
+    setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
+    setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
     return order;
   },
   updateOrder: (id: string, patch: Partial<Order>) =>

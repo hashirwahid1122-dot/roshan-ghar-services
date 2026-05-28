@@ -2,21 +2,17 @@ import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-r
 import { Shell } from "@/components/Shell";
 import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
-import { getCategory, getProvider, workerToProvider } from "@/lib/data";
-import { useStore } from "@/lib/store";
+import { getCategory, getProvider } from "@/lib/data";
 import { Star, ShieldCheck, MapPin, Briefcase, Calendar, Phone, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/provider/$id")({ component: ProviderPage });
 
 function ProviderPage() {
   const { id } = useParams({ from: "/provider/$id" });
-  const seeded = getProvider(id);
-  const worker = useStore((s) => s.workers.find((w) => w.id === id));
-  const p = seeded ?? (worker ? workerToProvider(worker) : undefined);
+  const p = getProvider(id);
   const navigate = useNavigate();
   if (!p) return <Shell><TopBar title="Not found" /></Shell>;
   const cat = getCategory(p.categoryId)!;
-
 
   return (
     <Shell hideNav>

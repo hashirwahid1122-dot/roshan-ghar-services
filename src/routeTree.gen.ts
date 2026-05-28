@@ -30,7 +30,6 @@ import { Route as WorkerEarningsRouteImport } from './routes/worker.earnings'
 import { Route as TrackOrderIdRouteImport } from './routes/track.$orderId'
 import { Route as ServicesCategoryRouteImport } from './routes/services.$category'
 import { Route as ProviderIdRouteImport } from './routes/provider.$id'
-import { Route as ProfileSettingsRouteImport } from './routes/profile.settings'
 import { Route as ChatOrderIdRouteImport } from './routes/chat.$orderId'
 import { Route as BookProviderIdRouteImport } from './routes/book.$providerId'
 
@@ -139,11 +138,6 @@ const ProviderIdRoute = ProviderIdRouteImport.update({
   path: '/provider/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileSettingsRoute = ProfileSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => ProfileRoute,
-} as any)
 const ChatOrderIdRoute = ChatOrderIdRouteImport.update({
   id: '/chat/$orderId',
   path: '/chat/$orderId',
@@ -165,12 +159,11 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/payment-methods': typeof PaymentMethodsRoute
-  '/profile': typeof ProfileRouteWithChildren
+  '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
-  '/profile/settings': typeof ProfileSettingsRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
@@ -191,12 +184,11 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/payment-methods': typeof PaymentMethodsRoute
-  '/profile': typeof ProfileRouteWithChildren
+  '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
-  '/profile/settings': typeof ProfileSettingsRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
@@ -218,12 +210,11 @@ export interface FileRoutesById {
   '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/payment-methods': typeof PaymentMethodsRoute
-  '/profile': typeof ProfileRouteWithChildren
+  '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/book/$providerId': typeof BookProviderIdRoute
   '/chat/$orderId': typeof ChatOrderIdRoute
-  '/profile/settings': typeof ProfileSettingsRoute
   '/provider/$id': typeof ProviderIdRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/track/$orderId': typeof TrackOrderIdRoute
@@ -251,7 +242,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
-    | '/profile/settings'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
@@ -277,7 +267,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
-    | '/profile/settings'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
@@ -303,7 +292,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/book/$providerId'
     | '/chat/$orderId'
-    | '/profile/settings'
     | '/provider/$id'
     | '/services/$category'
     | '/track/$orderId'
@@ -325,7 +313,7 @@ export interface RootRouteChildren {
   NotificationsRoute: typeof NotificationsRoute
   OrdersRoute: typeof OrdersRoute
   PaymentMethodsRoute: typeof PaymentMethodsRoute
-  ProfileRoute: typeof ProfileRouteWithChildren
+  ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
   BookProviderIdRoute: typeof BookProviderIdRoute
@@ -490,13 +478,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProviderIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile/settings': {
-      id: '/profile/settings'
-      path: '/settings'
-      fullPath: '/profile/settings'
-      preLoaderRoute: typeof ProfileSettingsRouteImport
-      parentRoute: typeof ProfileRoute
-    }
     '/chat/$orderId': {
       id: '/chat/$orderId'
       path: '/chat/$orderId'
@@ -514,17 +495,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface ProfileRouteChildren {
-  ProfileSettingsRoute: typeof ProfileSettingsRoute
-}
-
-const ProfileRouteChildren: ProfileRouteChildren = {
-  ProfileSettingsRoute: ProfileSettingsRoute,
-}
-
-const ProfileRouteWithChildren =
-  ProfileRoute._addFileChildren(ProfileRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddressesRoute: AddressesRoute,
@@ -535,7 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotificationsRoute: NotificationsRoute,
   OrdersRoute: OrdersRoute,
   PaymentMethodsRoute: PaymentMethodsRoute,
-  ProfileRoute: ProfileRouteWithChildren,
+  ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
   BookProviderIdRoute: BookProviderIdRoute,

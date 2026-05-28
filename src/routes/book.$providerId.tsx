@@ -5,9 +5,8 @@ import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { getCategory, getProvider, workerToProvider } from "@/lib/data";
+import { getCategory, getProvider } from "@/lib/data";
 import { actions, useStore } from "@/lib/store";
-
 import { toast } from "sonner";
 import { Wallet, CheckCircle2, Banknote, CreditCard, MapPin as MapPinIcon } from "lucide-react";
 import { AddressPicker } from "@/components/AddressPicker";
@@ -24,9 +23,7 @@ const payments = [
 
 function BookPage() {
   const { providerId } = useParams({ from: "/book/$providerId" });
-  const seeded = getProvider(providerId);
-  const worker = useStore((s) => s.workers.find((w) => w.id === providerId));
-  const p = seeded ?? (worker ? workerToProvider(worker) : undefined);
+  const p = getProvider(providerId);
   const user = useStore((s) => s.user);
   const navigate = useNavigate();
   const [slot, setSlot] = useState(slots[0]);
