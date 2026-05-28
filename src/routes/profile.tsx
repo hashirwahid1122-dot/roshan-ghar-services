@@ -56,6 +56,10 @@ function ProfilePage() {
 
       <div className="px-4 pt-5">
         <Card>
+          <Row icon={Settings} label="Profile settings" hint="Name, email, photo, city" onClick={() => navigate({ to: "/profile/settings" })} />
+        </Card>
+
+        <Card>
           <Row icon={ClipboardList} label="Booking history" onClick={() => navigate({ to: "/orders" })} />
           <Row icon={MapPin} label="Saved addresses" hint={`${user.addresses.length} saved`} onClick={() => navigate({ to: "/addresses" })} />
           <Row icon={Heart} label="Favorite workers" hint={`${user.favorites.length} saved`} onClick={() => navigate({ to: "/favorites" })} />
