@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { actions, useStore } from "@/lib/store";
-import { ChevronRight, LogOut, Moon, Sun, Globe, Gift, Crown, ShieldCheck, MapPin, Bell, CreditCard, HelpCircle, Heart, ClipboardList, ShieldAlert } from "lucide-react";
+import { ChevronRight, LogOut, Moon, Sun, Globe, Gift, Crown, ShieldCheck, MapPin, Bell, CreditCard, HelpCircle, Heart, ClipboardList, ShieldAlert, Settings } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profile")({ component: ProfilePage });
