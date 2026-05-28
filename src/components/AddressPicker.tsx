@@ -34,6 +34,12 @@ export function AddressPicker({
     } catch { toast.error("Could not get location"); }
   };
 
+  const setFromPoint = async (p: LatLng) => {
+    setPoint(p);
+    const addr = await reverseGeocode(p);
+    onChange({ address: addr ?? `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`, lat: p.lat, lng: p.lng });
+  };
+
   return (
     <div className="space-y-2">
       <div className="flex gap-2">
@@ -47,11 +53,9 @@ export function AddressPicker({
           <Crosshair className="h-4 w-4" />
         </Button>
       </div>
-      <GoogleMapView marker={point ?? undefined} height={height} interactive onClick={async (p) => {
-        setPoint(p);
-        const addr = await reverseGeocode(p);
-        onChange({ address: addr ?? `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`, lat: p.lat, lng: p.lng });
-      }} />
+      <GoogleMapView marker={point ?? undefined} height={height} interactive draggableMarker
+        onClick={setFromPoint} onMarkerDragEnd={setFromPoint} />
+      <p className="text-[11px] text-muted-foreground">Tap the map or drag the pin to fine-tune your location.</p>
       {value.address && (
         <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
           <MapPin className="mt-0.5 h-3 w-3 text-primary" /> {value.address}

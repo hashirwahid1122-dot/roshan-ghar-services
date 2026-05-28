@@ -28,14 +28,16 @@ export type LatLng = { lat: number; lng: number };
 const DEFAULT_CENTER: LatLng = { lat: 31.5204, lng: 74.3587 }; // Lahore
 
 export function GoogleMapView({
-  center, marker, route, height = 220, interactive = false, onClick,
+  center, marker, route, height = 220, interactive = false, draggableMarker = false, onClick, onMarkerDragEnd,
 }: {
   center?: LatLng;
   marker?: LatLng;
   route?: { from: LatLng; to: LatLng };
   height?: number;
   interactive?: boolean;
+  draggableMarker?: boolean;
   onClick?: (p: LatLng) => void;
+  onMarkerDragEnd?: (p: LatLng) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -49,10 +51,17 @@ export function GoogleMapView({
       if (cancel || !ref.current) return;
       const c = center ?? marker ?? DEFAULT_CENTER;
       mapRef.current = new window.google.maps.Map(ref.current, {
-        center: c, zoom: 14, disableDefaultUI: !interactive, gestureHandling: interactive ? "greedy" : "cooperative",
+        center: c, zoom: 15, disableDefaultUI: !interactive, gestureHandling: "greedy", clickableIcons: false,
         styles: [{ featureType: "poi", stylers: [{ visibility: "off" }] }],
       });
-      if (marker) markerRef.current = new window.google.maps.Marker({ position: marker, map: mapRef.current });
+      if (marker) {
+        markerRef.current = new window.google.maps.Marker({
+          position: marker, map: mapRef.current, draggable: draggableMarker,
+        });
+        if (draggableMarker && onMarkerDragEnd) {
+          markerRef.current.addListener("dragend", (e: any) => onMarkerDragEnd({ lat: e.latLng.lat(), lng: e.latLng.lng() }));
+        }
+      }
       if (route) {
         new window.google.maps.Marker({ position: route.from, map: mapRef.current, label: "A" });
         new window.google.maps.Marker({ position: route.to, map: mapRef.current, label: "B" });
@@ -71,7 +80,12 @@ export function GoogleMapView({
   useEffect(() => {
     if (!mapRef.current || !marker) return;
     if (markerRef.current) markerRef.current.setPosition(marker);
-    else markerRef.current = new window.google.maps.Marker({ position: marker, map: mapRef.current });
+    else {
+      markerRef.current = new window.google.maps.Marker({ position: marker, map: mapRef.current, draggable: draggableMarker });
+      if (draggableMarker && onMarkerDragEnd) {
+        markerRef.current.addListener("dragend", (e: any) => onMarkerDragEnd({ lat: e.latLng.lat(), lng: e.latLng.lng() }));
+      }
+    }
     mapRef.current.panTo(marker);
   }, [marker?.lat, marker?.lng]);
 
@@ -112,11 +126,21 @@ export function useGeolocation() {
   const [pos, setPos] = useState<LatLng | null>(null);
   const [error, setError] = useState<string | null>(null);
   const get = () => new Promise<LatLng>((resolve, reject) => {
-    if (!navigator.geolocation) { reject(new Error("Geolocation unsupported")); return; }
+    if (!navigator.geolocation) { reject(new Error("Geolocation is not supported on this device")); return; }
+    const ok = (g: GeolocationPosition) => {
+      const p = { lat: g.coords.latitude, lng: g.coords.longitude };
+      setPos(p); resolve(p);
+    };
+    // Try high-accuracy first (GPS on phones), fall back to low-accuracy (network/wifi)
+    // which is far more reliable on mobile browsers when GPS lock is slow.
     navigator.geolocation.getCurrentPosition(
-      (g) => { const p = { lat: g.coords.latitude, lng: g.coords.longitude }; setPos(p); resolve(p); },
-      (e) => { setError(e.message); reject(e); },
-      { enableHighAccuracy: true, timeout: 8000 },
+      ok,
+      () => navigator.geolocation.getCurrentPosition(
+        ok,
+        (e) => { setError(e.message); reject(e); },
+        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+      ),
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 },
     );
   });
   return { pos, error, get };

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export type Order = {
   id: string;
@@ -221,6 +222,16 @@ export const actions = {
       createdAt: new Date().toISOString(),
     };
     store.set((s) => ({ workers: [w, ...s.workers], worker: w }));
+    // Persist to Lovable Cloud (fire-and-forget; local copy remains source of truth for the prototype)
+    supabase.from("workers").insert({
+      phone: w.phone, name: w.name, email: w.email ?? null, cnic: w.cnic,
+      category_id: w.categoryId, city: w.city, area: w.area,
+      experience: w.experience, bio: w.bio ?? null, skills: w.skills ?? null,
+      hourly_rate: w.hourlyRate, availability: w.availability ?? null,
+      emergency_contact: w.emergencyContact ?? null,
+      avatar: w.avatar ?? null, cnic_front: w.cnicFront ?? null, cnic_back: w.cnicBack ?? null,
+      portfolio: w.portfolio, payout: w.payout ?? null, status: w.status,
+    }).then(({ error }) => { if (error) console.warn("[workers insert]", error.message); });
     return w;
   },
   workerLogin: (phone: string): Worker | null => {
