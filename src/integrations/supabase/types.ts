@@ -14,7 +14,93 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      workers: {
+        Row: {
+          area: string
+          availability: string | null
+          available: boolean
+          avatar: string | null
+          bio: string | null
+          category_id: string
+          city: string
+          cnic: string
+          cnic_back: string | null
+          cnic_front: string | null
+          created_at: string
+          email: string | null
+          emergency_contact: string | null
+          experience: number
+          hourly_rate: number
+          id: string
+          name: string
+          payout: Json | null
+          phone: string
+          portfolio: Json
+          rating: number
+          rating_count: number
+          skills: string | null
+          status: string
+          updated_at: string
+          wallet_balance: number
+        }
+        Insert: {
+          area: string
+          availability?: string | null
+          available?: boolean
+          avatar?: string | null
+          bio?: string | null
+          category_id: string
+          city: string
+          cnic: string
+          cnic_back?: string | null
+          cnic_front?: string | null
+          created_at?: string
+          email?: string | null
+          emergency_contact?: string | null
+          experience?: number
+          hourly_rate?: number
+          id?: string
+          name: string
+          payout?: Json | null
+          phone: string
+          portfolio?: Json
+          rating?: number
+          rating_count?: number
+          skills?: string | null
+          status?: string
+          updated_at?: string
+          wallet_balance?: number
+        }
+        Update: {
+          area?: string
+          availability?: string | null
+          available?: boolean
+          avatar?: string | null
+          bio?: string | null
+          category_id?: string
+          city?: string
+          cnic?: string
+          cnic_back?: string | null
+          cnic_front?: string | null
+          created_at?: string
+          email?: string | null
+          emergency_contact?: string | null
+          experience?: number
+          hourly_rate?: number
+          id?: string
+          name?: string
+          payout?: Json | null
+          phone?: string
+          portfolio?: Json
+          rating?: number
+          rating_count?: number
+          skills?: string | null
+          status?: string
+          updated_at?: string
+          wallet_balance?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
