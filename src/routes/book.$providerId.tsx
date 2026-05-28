@@ -24,7 +24,9 @@ const payments = [
 
 function BookPage() {
   const { providerId } = useParams({ from: "/book/$providerId" });
-  const p = getProvider(providerId);
+  const seeded = getProvider(providerId);
+  const worker = useStore((s) => s.workers.find((w) => w.id === providerId));
+  const p = seeded ?? (worker ? workerToProvider(worker) : undefined);
   const user = useStore((s) => s.user);
   const navigate = useNavigate();
   const [slot, setSlot] = useState(slots[0]);
