@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { actions } from "@/lib/store";
 import { categories } from "@/lib/data";
 import { toast } from "sonner";
-import { Wrench, ShieldCheck, Upload, X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
+import { Wrench, ShieldCheck, Upload, X, ChevronLeft, ChevronRight, Camera, Image as ImageIcon } from "lucide-react";
 
 export const Route = createFileRoute("/worker/signup")({ component: WorkerSignup });
 
