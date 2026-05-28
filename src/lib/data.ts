@@ -76,6 +76,31 @@ export const getCategory = (id: string) => categories.find((c) => c.id === id);
 export const getProvider = (id: string) => providers.find((p) => p.id === id);
 export const providersByCategory = (id: string) => providers.filter((p) => p.categoryId === id);
 
+// Convert a registered worker (from the store) into a Provider-shaped object
+// so the existing provider/book pages can render and book them.
+export function workerToProvider(w: {
+  id: string; name: string; categoryId: string; city: string; area: string;
+  experience: number; bio?: string; hourlyRate: number;
+  rating: number; ratingCount: number;
+}): Provider {
+  const cat = getCategory(w.categoryId);
+  return {
+    id: w.id,
+    name: w.name,
+    categoryId: w.categoryId,
+    rating: w.rating > 0 ? w.rating : 5.0,
+    reviews: w.ratingCount,
+    jobs: w.ratingCount,
+    experience: w.experience,
+    priceFrom: w.hourlyRate || cat?.basePrice || 500,
+    city: w.city,
+    area: `${w.area}, ${w.city}`,
+    etaMin: 30,
+    verified: true,
+    bio: w.bio || `${cat?.name ?? "Professional"} on KaamConnect.`,
+  };
+}
+
 export const popularServices = ["AC Service", "Deep Cleaning", "Leak Repair", "Wiring Fix", "Geyser Install", "Pest Control"];
 
 export const promos = [
