@@ -42,6 +42,7 @@ function WorkerHome() {
   const cat = getCategory(worker.categoryId);
   const e = workerEarnings(orders, worker.id);
   const myOrders = orders.filter((o) => o.workerId === worker.id);
+  const offers = orders.filter((o) => !o.workerId && o.categoryId === worker.categoryId && o.status !== "cancelled" && o.status !== "completed");
   const pending = myOrders.filter((o) => ["pending", "accepted"].includes(o.status)).length;
   const active = myOrders.filter((o) => ["on_the_way", "in_progress"].includes(o.status)).length;
   const unread = notifications.filter((n) => !n.read).length;
