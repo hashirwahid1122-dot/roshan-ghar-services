@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { actions, useStore, workerEarnings } from "@/lib/store";
 import { getCategory } from "@/lib/data";
-import { BadgeCheck, Clock, LogOut, MapPin, Wrench, Wallet, Briefcase, Star, Bell, TrendingUp, ChevronRight, CheckCircle2, X } from "lucide-react";
+import { BadgeCheck, Clock, LogOut, MapPin, Wrench, Wallet, Briefcase, Star, Bell, TrendingUp, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/worker/")({ component: WorkerHome });
@@ -42,7 +42,6 @@ function WorkerHome() {
   const cat = getCategory(worker.categoryId);
   const e = workerEarnings(orders, worker.id);
   const myOrders = orders.filter((o) => o.workerId === worker.id);
-  const offers = orders.filter((o) => !o.workerId && o.categoryId === worker.categoryId && o.status !== "cancelled" && o.status !== "completed");
   const pending = myOrders.filter((o) => ["pending", "accepted"].includes(o.status)).length;
   const active = myOrders.filter((o) => ["on_the_way", "in_progress"].includes(o.status)).length;
   const unread = notifications.filter((n) => !n.read).length;
@@ -83,41 +82,6 @@ function WorkerHome() {
           <StatCard icon={Briefcase} label="Completed" value={e.completedCount} hint="Lifetime jobs" />
           <StatCard icon={TrendingUp} label="Active" value={active} hint={`${pending} pending`} onClick={() => navigate({ to: "/worker/jobs" })} />
         </div>
-
-        {offers.length > 0 && (
-          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-3">
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-sm font-semibold">New job offers</p>
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">{offers.length}</span>
-            </div>
-            <div className="space-y-2">
-              {offers.slice(0, 3).map((o) => (
-                <div key={o.id} className="rounded-xl border border-border bg-card p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{cat?.name} · {o.scheduledAt}</p>
-                      <p className="flex items-start gap-1 text-[11px] text-muted-foreground"><MapPin className="mt-0.5 h-3 w-3 shrink-0" /><span className="line-clamp-1">{o.address}</span></p>
-                    </div>
-                    <p className="shrink-0 text-sm font-bold text-primary">Rs {Math.round(o.total * 0.85)}</p>
-                  </div>
-                  <div className="mt-2 flex gap-2">
-                    <button onClick={() => { actions.workerRejectOrder(o.id); toast("Job declined"); }}
-                      className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-border py-1.5 text-xs font-medium">
-                      <X className="h-3.5 w-3.5" /> Reject
-                    </button>
-                    <button onClick={() => { actions.workerAcceptOrder(o.id, worker.id); toast.success("Job accepted"); }}
-                      className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-primary py-1.5 text-xs font-medium text-primary-foreground">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Accept
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {offers.length > 3 && (
-              <button onClick={() => navigate({ to: "/worker/jobs" })} className="mt-2 w-full text-center text-xs font-medium text-primary">View all {offers.length} offers →</button>
-            )}
-          </div>
-        )}
 
         <button onClick={() => navigate({ to: "/worker/jobs" })}
           className="flex w-full items-center justify-between rounded-2xl border border-border bg-card p-4">

@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { actions, useStore } from "@/lib/store";
-import { ChevronRight, LogOut, Moon, Sun, Globe, Gift, Crown, ShieldCheck, MapPin, Bell, CreditCard, HelpCircle, Heart, ClipboardList, ShieldAlert, Settings, UserCog } from "lucide-react";
+import { ChevronRight, LogOut, Moon, Sun, Globe, Gift, Crown, ShieldCheck, MapPin, Bell, CreditCard, HelpCircle, Heart, ClipboardList, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profile")({ component: ProfilePage });
@@ -56,7 +56,6 @@ function ProfilePage() {
 
       <div className="px-4 pt-5">
         <Card>
-          <Row icon={UserCog} label="Profile settings" hint="Name, photo, email, preferences" onClick={() => navigate({ to: "/profile/settings" })} />
           <Row icon={ClipboardList} label="Booking history" onClick={() => navigate({ to: "/orders" })} />
           <Row icon={MapPin} label="Saved addresses" hint={`${user.addresses.length} saved`} onClick={() => navigate({ to: "/addresses" })} />
           <Row icon={Heart} label="Favorite workers" hint={`${user.favorites.length} saved`} onClick={() => navigate({ to: "/favorites" })} />
