@@ -73,7 +73,29 @@ export const providers: Provider[] = categories.flatMap((c, ci) =>
 );
 
 export const getCategory = (id: string) => categories.find((c) => c.id === id);
-export const getProvider = (id: string) => providers.find((p) => p.id === id);
+
+import { store, type Worker } from "./store";
+export const workerToProvider = (w: Worker): Provider => ({
+  id: w.id,
+  name: w.name,
+  categoryId: w.categoryId,
+  rating: w.rating || 5.0,
+  reviews: w.ratingCount,
+  jobs: w.ratingCount,
+  experience: w.experience,
+  priceFrom: w.hourlyRate || (getCategory(w.categoryId)?.basePrice ?? 800),
+  city: w.city,
+  area: `${w.area}, ${w.city}`,
+  etaMin: 30,
+  verified: w.status === "approved",
+  bio: w.bio || `${getCategory(w.categoryId)?.name ?? "Pro"} on KaamConnect.`,
+});
+export const getProvider = (id: string) => {
+  const p = providers.find((x) => x.id === id);
+  if (p) return p;
+  const w = store.get().workers.find((x) => x.id === id);
+  return w ? workerToProvider(w) : undefined;
+};
 export const providersByCategory = (id: string) => providers.filter((p) => p.categoryId === id);
 
 export const popularServices = ["AC Service", "Deep Cleaning", "Leak Repair", "Wiring Fix", "Geyser Install", "Pest Control"];

@@ -1,15 +1,18 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { TopBar } from "@/components/TopBar";
-import { getCategory, providersByCategory } from "@/lib/data";
-import { Star, ShieldCheck, Clock } from "lucide-react";
+import { getCategory, providersByCategory, workerToProvider } from "@/lib/data";
+import { useStore } from "@/lib/store";
+import { Star, ShieldCheck, Clock, BadgeCheck } from "lucide-react";
 
 export const Route = createFileRoute("/services/$category")({ component: ServicesPage });
 
 function ServicesPage() {
   const { category } = useParams({ from: "/services/$category" });
   const cat = getCategory(category);
-  const list = providersByCategory(category);
+  const workers = useStore((s) => s.workers.filter((w) => w.categoryId === category && w.status === "approved"));
+  const registered = workers.map(workerToProvider);
+  const list = [...registered, ...providersByCategory(category)];
   if (!cat) return <Shell><TopBar title="Not found" /></Shell>;
 
   return (
@@ -41,6 +44,7 @@ function ServicesPage() {
                   <div className="flex items-center gap-1.5">
                     <p className="truncate text-sm font-semibold">{p.name}</p>
                     {p.verified && <ShieldCheck className="h-3.5 w-3.5 text-primary" />}
+                    {p.id.startsWith("W-") && <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">New</span>}
                   </div>
                   <p className="truncate text-xs text-muted-foreground">{p.area} · {p.experience}y exp</p>
                   <div className="mt-1.5 flex items-center gap-3 text-[11px] text-muted-foreground">
