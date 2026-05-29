@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { actions, useStore, workerEarnings } from "@/lib/store";
 import { getCategory } from "@/lib/data";
-import { BadgeCheck, Clock, LogOut, MapPin, Wrench, Wallet, Briefcase, Star, Bell, TrendingUp, ChevronRight } from "lucide-react";
+import { BadgeCheck, Clock, LogOut, MapPin, Wrench, Wallet, Briefcase, Star, Bell, TrendingUp, ChevronRight, CheckCircle2, X } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/worker/")({ component: WorkerHome });
