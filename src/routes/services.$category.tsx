@@ -2,6 +2,7 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { TopBar } from "@/components/TopBar";
 import { getCategory, providersByCategory } from "@/lib/data";
+import { approvedWorkersByCategory, useStore } from "@/lib/store";
 import { Star, ShieldCheck, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/services/$category")({ component: ServicesPage });
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/services/$category")({ component: Service
 function ServicesPage() {
   const { category } = useParams({ from: "/services/$category" });
   const cat = getCategory(category);
-  const list = providersByCategory(category);
+  const workers = useStore((s) => s.workers);
+  const live = approvedWorkersByCategory(workers, category);
+  const list = [...live, ...providersByCategory(category)];
   if (!cat) return <Shell><TopBar title="Not found" /></Shell>;
 
   return (
