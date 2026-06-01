@@ -259,8 +259,11 @@ export const actions = {
       orders: [order, ...s.orders],
       notifications: [{ id: uid("N"), title: "Booking received", body: `Order ${order.id} created`, createdAt: new Date().toISOString(), read: false }, ...s.notifications],
     }));
-    setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
-    setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
+    // Only auto-simulate progress for legacy seeded providers (no real worker on the platform).
+    if (!order.workerId) {
+      setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
+      setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
+    }
     return order;
   },
   updateOrder: (id: string, patch: Partial<Order>) =>
