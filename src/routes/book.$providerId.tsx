@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getCategory, getProvider } from "@/lib/data";
-import { actions, useStore } from "@/lib/store";
+import { actions, findWorkerProvider, useStore } from "@/lib/store";
 import { toast } from "sonner";
 import { Wallet, CheckCircle2, Banknote, CreditCard, MapPin as MapPinIcon } from "lucide-react";
 import { AddressPicker } from "@/components/AddressPicker";
