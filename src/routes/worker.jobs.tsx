@@ -21,8 +21,12 @@ function WorkerJobs() {
 
   if (!worker || worker.status !== "approved") { navigate({ to: "/worker" }); return null; }
 
-  // available = orders with no workerId for this worker's category
-  const available = orders.filter((o) => !o.workerId && o.categoryId === worker.categoryId && o.status !== "cancelled" && o.status !== "completed");
+  // Available: pending orders directly assigned to this worker, plus unassigned orders in their category
+  const available = orders.filter((o) =>
+    (o.status === "pending" || !o.workerId) &&
+    o.status !== "cancelled" && o.status !== "completed" &&
+    (o.workerId === worker.id || (!o.workerId && o.categoryId === worker.categoryId))
+  );
   const mine = orders.filter((o) => o.workerId === worker.id);
   const active = mine.filter((o) => ["accepted", "on_the_way", "in_progress"].includes(o.status));
   const history = mine.filter((o) => ["completed", "cancelled"].includes(o.status));
