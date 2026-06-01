@@ -53,8 +53,9 @@ function BookPage() {
       providerId: p.id, categoryId: p.categoryId, scheduledAt: slot,
       address: picked.address, lat: picked.lat, lng: picked.lng,
       notes, payment: pay, total,
+      workerId: isRealWorker ? p.id : undefined,
     });
-    toast.success("Booking confirmed!");
+    toast.success(isRealWorker ? "Request sent — awaiting worker confirmation" : "Booking confirmed!");
     navigate({ to: "/track/$orderId", params: { orderId: order.id } });
   };
 
