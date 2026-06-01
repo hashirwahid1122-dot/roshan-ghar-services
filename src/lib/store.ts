@@ -257,7 +257,11 @@ export const actions = {
     };
     store.set((s) => ({
       orders: [order, ...s.orders],
-      notifications: [{ id: uid("N"), title: "Booking received", body: `Order ${order.id} created`, createdAt: new Date().toISOString(), read: false }, ...s.notifications],
+      notifications: [
+        { id: uid("N"), title: "Booking received", body: `Order ${order.id} created`, createdAt: new Date().toISOString(), read: false },
+        ...(order.workerId ? [{ id: uid("N"), title: "New job request", body: `${order.address} · Rs ${Math.round(order.total * 0.85).toLocaleString()} payout`, createdAt: new Date().toISOString(), read: false }] : []),
+        ...s.notifications,
+      ],
     }));
     // Only auto-simulate progress for legacy seeded providers (no real worker on the platform).
     if (!order.workerId) {
