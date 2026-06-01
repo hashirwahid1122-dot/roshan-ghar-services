@@ -51,7 +51,7 @@ export function useWorkerPush() {
         notifyOffer(o);
       }
     });
-    return unsub;
+    return () => { unsub(); };
   }, [worker?.id, worker?.status, worker?.categoryId]);
 }
 
