@@ -16,6 +16,9 @@ function WorkerHome() {
   const notifications = useStore((s) => s.notifications);
   const navigate = useNavigate();
 
+  useWorkerPush();
+  const [perm, askPerm] = useNotificationPermissionState();
+
   if (!worker) {
     return (
       <Shell hideNav>
