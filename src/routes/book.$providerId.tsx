@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getCategory, getProvider } from "@/lib/data";
-import { actions, useStore } from "@/lib/store";
+import { actions, findWorkerProvider, useStore } from "@/lib/store";
 import { toast } from "sonner";
 import { Wallet, CheckCircle2, Banknote, CreditCard, MapPin as MapPinIcon } from "lucide-react";
 import { AddressPicker } from "@/components/AddressPicker";
@@ -23,7 +23,9 @@ const payments = [
 
 function BookPage() {
   const { providerId } = useParams({ from: "/book/$providerId" });
-  const p = getProvider(providerId);
+  const workers = useStore((s) => s.workers);
+  const p = getProvider(providerId) ?? findWorkerProvider(workers, providerId);
+  const isRealWorker = providerId.startsWith("W-");
   const user = useStore((s) => s.user);
   const navigate = useNavigate();
   const [slot, setSlot] = useState(slots[0]);
@@ -51,8 +53,9 @@ function BookPage() {
       providerId: p.id, categoryId: p.categoryId, scheduledAt: slot,
       address: picked.address, lat: picked.lat, lng: picked.lng,
       notes, payment: pay, total,
+      workerId: isRealWorker ? p.id : undefined,
     });
-    toast.success("Booking confirmed!");
+    toast.success(isRealWorker ? "Request sent — awaiting worker confirmation" : "Booking confirmed!");
     navigate({ to: "/track/$orderId", params: { orderId: order.id } });
   };
 

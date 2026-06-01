@@ -259,8 +259,11 @@ export const actions = {
       orders: [order, ...s.orders],
       notifications: [{ id: uid("N"), title: "Booking received", body: `Order ${order.id} created`, createdAt: new Date().toISOString(), read: false }, ...s.notifications],
     }));
-    setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
-    setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
+    // Only auto-simulate progress for legacy seeded providers (no real worker on the platform).
+    if (!order.workerId) {
+      setTimeout(() => actions.updateOrder(order.id, { status: "accepted" }), 1500);
+      setTimeout(() => actions.updateOrder(order.id, { status: "on_the_way" }), 5000);
+    }
     return order;
   },
   updateOrder: (id: string, patch: Partial<Order>) =>
@@ -343,4 +346,31 @@ export function workerEarnings(orders: Order[], workerId: string) {
   const monthly = completed.filter((o) => now - new Date(o.createdAt).getTime() < MONTH).reduce((a, o) => a + earn(o), 0);
   const total = completed.reduce((a, o) => a + earn(o), 0);
   return { total, weekly, monthly, completedCount: completed.length };
+}
+
+// ---- Worker-as-provider helpers ----
+import type { Provider } from "./data";
+export function workerAsProvider(w: Worker): Provider {
+  return {
+    id: w.id,
+    name: w.name,
+    categoryId: w.categoryId,
+    rating: w.rating || 4.8,
+    reviews: w.ratingCount,
+    jobs: w.ratingCount,
+    experience: w.experience,
+    priceFrom: w.hourlyRate || 700,
+    city: w.city,
+    area: `${w.area}, ${w.city}`,
+    etaMin: 25,
+    verified: w.status === "approved",
+    bio: w.bio || `${w.name} — verified ${w.categoryId} on KaamConnect.`,
+  };
+}
+export function approvedWorkersByCategory(workers: Worker[], categoryId: string): Provider[] {
+  return workers.filter((w) => w.status === "approved" && w.categoryId === categoryId).map(workerAsProvider);
+}
+export function findWorkerProvider(workers: Worker[], id: string): Provider | undefined {
+  const w = workers.find((x) => x.id === id);
+  return w ? workerAsProvider(w) : undefined;
 }
