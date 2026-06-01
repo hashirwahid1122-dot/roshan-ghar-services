@@ -10,6 +10,7 @@ import { MapPin, Phone, MessageCircle, Navigation, CheckCircle2, X, Play } from 
 import { navigateTo } from "@/components/GoogleMap";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { useWorkerPush } from "@/hooks/useWorkerPush";
 
 export const Route = createFileRoute("/worker/jobs")({ component: WorkerJobs });
 
@@ -17,6 +18,7 @@ function WorkerJobs() {
   const worker = useStore((s) => s.worker);
   const orders = useStore((s) => s.orders);
   const navigate = useNavigate();
+  useWorkerPush();
   const [tab, setTab] = useState("available");
 
   if (!worker || worker.status !== "approved") { navigate({ to: "/worker" }); return null; }
