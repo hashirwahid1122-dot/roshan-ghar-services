@@ -344,7 +344,8 @@ export function workerEarnings(orders: Order[], workerId: string) {
   const MONTH = 30 * 86400000;
   const weekly = completed.filter((o) => now - new Date(o.createdAt).getTime() < WEEK).reduce((a, o) => a + earn(o), 0);
   const monthly = completed.filter((o) => now - new Date(o.createdAt).getTime() < MONTH).reduce((a, o) => a + earn(o), 0);
-
+  const total = completed.reduce((a, o) => a + earn(o), 0);
+  return { total, weekly, monthly, completedCount: completed.length };
 }
 
 // ---- Worker-as-provider helpers ----
@@ -372,6 +373,4 @@ export function approvedWorkersByCategory(workers: Worker[], categoryId: string)
 export function findWorkerProvider(workers: Worker[], id: string): Provider | undefined {
   const w = workers.find((x) => x.id === id);
   return w ? workerAsProvider(w) : undefined;
-  const total = completed.reduce((a, o) => a + earn(o), 0);
-  return { total, weekly, monthly, completedCount: completed.length };
 }
