@@ -80,6 +80,18 @@ function WorkerHome() {
       </header>
 
       <div className="space-y-3 px-4 pt-5 pb-10">
+        {perm !== "granted" && perm !== "unsupported" && (
+          <button onClick={askPerm} className="flex w-full items-center justify-between rounded-2xl border border-primary/30 bg-primary/5 p-3 text-left">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15"><BellRing className="h-4 w-4 text-primary" /></span>
+              <div>
+                <p className="text-sm font-semibold">Enable push notifications</p>
+                <p className="text-[11px] text-muted-foreground">Get alerted instantly for new job requests</p>
+              </div>
+            </div>
+            <span className="text-xs font-semibold text-primary">Enable</span>
+          </button>
+        )}
         <div className="grid grid-cols-2 gap-3">
           <StatCard icon={Wallet} label="Wallet balance" value={`Rs ${worker.walletBalance.toLocaleString()}`} hint="Withdraw anytime" onClick={() => navigate({ to: "/worker/earnings" })} />
           <StatCard icon={Star} label="Rating" value={worker.rating ? worker.rating.toFixed(1) : "—"} hint={`${worker.ratingCount} reviews`} />
