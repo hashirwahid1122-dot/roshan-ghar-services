@@ -11,6 +11,7 @@ import { navigateTo } from "@/components/GoogleMap";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useWorkerPush } from "@/hooks/useWorkerPush";
+import { BookingMediaGallery } from "@/components/BookingMediaGallery";
 
 export const Route = createFileRoute("/worker/jobs")({ component: WorkerJobs });
 
@@ -68,6 +69,7 @@ function Empty({ msg }: { msg: string }) {
 function JobCard({ o, mode, workerId }: { o: Order; mode: "offer" | "active" | "past"; workerId: string }) {
   const cat = getCategory(o.categoryId);
   const provider = getProvider(o.providerId);
+  const issueDescription = o.issueDescription ?? o.notes;
 
   return (
     <div className="rounded-2xl border border-border bg-card p-3">
@@ -87,7 +89,8 @@ function JobCard({ o, mode, workerId }: { o: Order; mode: "offer" | "active" | "
       {o.customerName && (
         <p className="mt-1 text-xs text-muted-foreground">Customer: <span className="font-medium text-foreground">{o.customerName}</span> · {o.customerPhone}</p>
       )}
-      {o.notes && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground italic">"{o.notes}"</p>}
+      {issueDescription && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground italic">"{issueDescription}"</p>}
+      <BookingMediaGallery attachments={o.attachments} />
 
       {mode === "offer" && (
         <div className="mt-3 flex gap-2">

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import type { BookingAttachment } from "./booking-media";
 
 export type Order = {
   id: string;
@@ -15,6 +16,8 @@ export type Order = {
   total: number;
   createdAt: string;
   emergency?: boolean;
+  issueDescription?: string;
+  attachments?: BookingAttachment[];
   rating?: number;
   review?: string;
   // worker-side fields
