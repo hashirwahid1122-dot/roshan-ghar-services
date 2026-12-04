@@ -35,7 +35,7 @@ export type Database = {
           name: string
           payout: Json | null
           phone: string
-          portfolio: Json
+          portfolio: NonNullable<Json>
           rating: number
           rating_count: number
           skills: string | null
@@ -43,6 +43,7 @@ export type Database = {
           updated_at: string
           wallet_balance: number
         }
+        ComputedFields: never
         Insert: {
           area: string
           availability?: string | null
@@ -63,7 +64,7 @@ export type Database = {
           name: string
           payout?: Json | null
           phone: string
-          portfolio?: Json
+          portfolio?: NonNullable<Json>
           rating?: number
           rating_count?: number
           skills?: string | null
@@ -91,7 +92,7 @@ export type Database = {
           name?: string
           payout?: Json | null
           phone?: string
-          portfolio?: Json
+          portfolio?: NonNullable<Json>
           rating?: number
           rating_count?: number
           skills?: string | null
