@@ -4,8 +4,12 @@ import { Shell } from "@/components/Shell";
 import { categories, popularServices, promos, providers } from "@/lib/data";
 import { actions, useStore } from "@/lib/store";
 import { Input } from "@/components/ui/input";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => routeMetadata("KaamConnect | Home Services in Pakistan", "Find trusted electricians, plumbers, cleaners, and other home service professionals in Pakistan."),
+});
 
 function Home() {
   const user = useStore((s) => s.user);

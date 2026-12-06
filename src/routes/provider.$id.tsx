@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button";
 import { getCategory, getProvider } from "@/lib/data";
 import { findWorkerProvider, useStore } from "@/lib/store";
 import { Star, ShieldCheck, MapPin, Briefcase, Calendar, Phone, MessageCircle } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/provider/$id")({ component: ProviderPage });
+export const Route = createFileRoute("/provider/$id")({
+  component: ProviderPage,
+  head: () => routeMetadata("Home Service Professional | KaamConnect", "View a professional profile, service area, and booking availability on KaamConnect."),
+});
 
 function ProviderPage() {
   const { id } = useParams({ from: "/provider/$id" });

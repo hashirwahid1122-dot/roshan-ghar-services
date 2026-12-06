@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button";
 import { actions, useStore } from "@/lib/store";
 import { providers } from "@/lib/data";
 import { Heart, Star } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/favorites")({ component: Favorites });
+export const Route = createFileRoute("/favorites")({
+  component: Favorites,
+  head: () => routeMetadata("Favorite Professionals | KaamConnect", "Return to the home service professionals you saved on KaamConnect."),
+});
 
 function Favorites() {
   const user = useStore((s) => s.user);

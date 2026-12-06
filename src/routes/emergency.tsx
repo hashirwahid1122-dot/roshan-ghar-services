@@ -6,8 +6,12 @@ import { categories } from "@/lib/data";
 import { actions, useStore } from "@/lib/store";
 import { AlertTriangle, MapPin, PhoneCall } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/emergency")({ component: EmergencyPage });
+export const Route = createFileRoute("/emergency")({
+  component: EmergencyPage,
+  head: () => routeMetadata("Emergency Home Service | KaamConnect", "Request urgent plumbing, electrical, air conditioning, and home repair help."),
+});
 
 const urgent = ["plumber", "electrician", "ac-tech", "geyser"];
 

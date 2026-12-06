@@ -7,8 +7,12 @@ import { Input } from "@/components/ui/input";
 import { actions, useStore, workerEarnings } from "@/lib/store";
 import { Wallet, ArrowDownToLine, CheckCircle2, Clock } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/worker/earnings")({ component: Earnings });
+export const Route = createFileRoute("/worker/earnings")({
+  component: Earnings,
+  head: () => routeMetadata("Worker Earnings | KaamConnect Pro", "Review job earnings, wallet balance, and withdrawal requests on KaamConnect Pro."),
+});
 
 function Earnings() {
   const worker = useStore((s) => s.worker);

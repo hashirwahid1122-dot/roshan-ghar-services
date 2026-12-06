@@ -4,8 +4,12 @@ import { Button } from "@/components/ui/button";
 import { actions, useStore } from "@/lib/store";
 import { ChevronRight, LogOut, Moon, Sun, Globe, Gift, Crown, ShieldCheck, MapPin, Bell, CreditCard, HelpCircle, Heart, ClipboardList, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/profile")({ component: ProfilePage });
+export const Route = createFileRoute("/profile")({
+  component: ProfilePage,
+  head: () => routeMetadata("Your Profile | KaamConnect", "Manage your KaamConnect account, saved places, payment methods, and preferences."),
+});
 
 function ProfilePage() {
   const user = useStore((s) => s.user);

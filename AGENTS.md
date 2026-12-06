@@ -1,1 +1,2 @@
 - Keep booking photos and videos as blobs in IndexedDB and store only their metadata in the app state, because media files can exceed local storage limits.
+- Use the shared route metadata helper so every page keeps unique, app-specific search and sharing details.

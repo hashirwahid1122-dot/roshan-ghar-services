@@ -11,8 +11,12 @@ import { actions } from "@/lib/store";
 import { categories } from "@/lib/data";
 import { toast } from "sonner";
 import { Wrench, ShieldCheck, Upload, X, ChevronLeft, ChevronRight, Camera, Image as ImageIcon } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/worker/signup")({ component: WorkerSignup });
+export const Route = createFileRoute("/worker/signup")({
+  component: WorkerSignup,
+  head: () => routeMetadata("Worker Registration | KaamConnect Pro", "Register as a home service professional and submit your KaamConnect Pro worker profile."),
+});
 
 const cities = ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta"];
 

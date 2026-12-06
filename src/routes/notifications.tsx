@@ -5,8 +5,12 @@ import { actions, useStore } from "@/lib/store";
 import { Bell, CheckCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/notifications")({ component: Notifications });
+export const Route = createFileRoute("/notifications")({
+  component: Notifications,
+  head: () => routeMetadata("Notifications | KaamConnect", "View booking updates and service notifications from KaamConnect."),
+});
 
 function Notifications() {
   const notifications = useStore((s) => s.notifications);

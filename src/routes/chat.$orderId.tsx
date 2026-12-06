@@ -5,8 +5,12 @@ import { TopBar } from "@/components/TopBar";
 import { Input } from "@/components/ui/input";
 import { getProvider } from "@/lib/data";
 import { Send, Paperclip, Phone } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/chat/$orderId")({ component: ChatPage });
+export const Route = createFileRoute("/chat/$orderId")({
+  component: ChatPage,
+  head: () => routeMetadata("Booking Chat | KaamConnect", "Message your home service professional about an active KaamConnect booking."),
+});
 
 type Msg = { from: "me" | "pro"; text: string; at: number };
 

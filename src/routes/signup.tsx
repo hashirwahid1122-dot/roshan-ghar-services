@@ -8,8 +8,12 @@ import { actions } from "@/lib/store";
 import { useGeolocation } from "@/components/GoogleMap";
 import { toast } from "sonner";
 import { ShieldCheck, MapPin } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/signup")({ component: Signup });
+export const Route = createFileRoute("/signup")({
+  component: Signup,
+  head: () => routeMetadata("Create a Customer Account | KaamConnect", "Create a KaamConnect account to book and manage home services in Pakistan."),
+});
 
 function Signup() {
   const [step, setStep] = useState<"form" | "otp">("form");

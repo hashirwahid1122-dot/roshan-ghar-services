@@ -4,8 +4,12 @@ import { TopBar } from "@/components/TopBar";
 import { getCategory, providersByCategory } from "@/lib/data";
 import { approvedWorkersByCategory, useStore } from "@/lib/store";
 import { Star, ShieldCheck, Clock } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/services/$category")({ component: ServicesPage });
+export const Route = createFileRoute("/services/$category")({
+  component: ServicesPage,
+  head: () => routeMetadata("Browse Service Professionals | KaamConnect", "Explore verified professionals and book trusted home services with KaamConnect."),
+});
 
 function ServicesPage() {
   const { category } = useParams({ from: "/services/$category" });

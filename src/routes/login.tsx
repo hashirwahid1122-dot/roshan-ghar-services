@@ -7,8 +7,12 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { actions } from "@/lib/store";
 import { toast } from "sonner";
 import { ShieldCheck } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/login")({ component: Login });
+export const Route = createFileRoute("/login")({
+  component: Login,
+  head: () => routeMetadata("Customer Login | KaamConnect", "Sign in to manage your KaamConnect home service bookings and saved details."),
+});
 
 function Login() {
   const [step, setStep] = useState<"phone" | "otp">("phone");

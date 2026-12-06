@@ -9,8 +9,12 @@ import { actions, useStore } from "@/lib/store";
 import { getCategory } from "@/lib/data";
 import { ShieldCheck, CheckCircle2, XCircle, Ban, LogOut, Eye, Users, Briefcase, AlertTriangle, ArrowDownToLine, Wallet } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/admin")({ component: Admin });
+export const Route = createFileRoute("/admin")({
+  component: Admin,
+  head: () => routeMetadata("KaamConnect Admin Console", "Review workers, bookings, payouts, and customer complaints in KaamConnect."),
+});
 
 function Admin() {
   const isAdmin = useStore((s) => s.isAdmin);

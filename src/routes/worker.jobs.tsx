@@ -12,8 +12,12 @@ import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useWorkerPush } from "@/hooks/useWorkerPush";
 import { BookingMediaGallery } from "@/components/BookingMediaGallery";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/worker/jobs")({ component: WorkerJobs });
+export const Route = createFileRoute("/worker/jobs")({
+  component: WorkerJobs,
+  head: () => routeMetadata("Worker Job Requests | KaamConnect Pro", "Review customer requests, issue notes, and attachments on KaamConnect Pro."),
+});
 
 function WorkerJobs() {
   const worker = useStore((s) => s.worker);

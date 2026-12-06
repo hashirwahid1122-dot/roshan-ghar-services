@@ -7,8 +7,12 @@ import { getCategory } from "@/lib/data";
 import { BadgeCheck, Clock, LogOut, MapPin, Wrench, Wallet, Briefcase, Star, Bell, BellRing, TrendingUp, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { useWorkerPush, useNotificationPermissionState } from "@/hooks/useWorkerPush";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/worker/")({ component: WorkerHome });
+export const Route = createFileRoute("/worker/")({
+  component: WorkerHome,
+  head: () => routeMetadata("Worker Dashboard | KaamConnect Pro", "Manage availability, job requests, earnings, and customer updates on KaamConnect Pro."),
+});
 
 function WorkerHome() {
   const worker = useStore((s) => s.worker);

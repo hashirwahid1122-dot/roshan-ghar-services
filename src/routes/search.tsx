@@ -5,12 +5,14 @@ import { TopBar } from "@/components/TopBar";
 import { Input } from "@/components/ui/input";
 import { categories, providers } from "@/lib/data";
 import { Search, Star } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
 type Params = { q?: string };
 
 export const Route = createFileRoute("/search")({
   component: SearchPage,
   validateSearch: (s: Record<string, unknown>): Params => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  head: () => routeMetadata("Search Home Services | KaamConnect", "Search for home service categories and professionals available through KaamConnect."),
 });
 
 function SearchPage() {

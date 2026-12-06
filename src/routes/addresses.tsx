@@ -8,8 +8,12 @@ import { actions, useStore } from "@/lib/store";
 import { AddressPicker } from "@/components/AddressPicker";
 import { MapPin, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/addresses")({ component: Addresses });
+export const Route = createFileRoute("/addresses")({
+  component: Addresses,
+  head: () => routeMetadata("Saved Addresses | KaamConnect", "Manage the locations used for KaamConnect home service bookings."),
+});
 
 function Addresses() {
   const user = useStore((s) => s.user);

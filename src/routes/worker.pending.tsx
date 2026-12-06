@@ -3,8 +3,12 @@ import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { actions, useStore } from "@/lib/store";
 import { Clock, CheckCircle2, XCircle, LogOut } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/worker/pending")({ component: PendingPage });
+export const Route = createFileRoute("/worker/pending")({
+  component: PendingPage,
+  head: () => routeMetadata("Worker Verification Status | KaamConnect Pro", "Check the review status of your KaamConnect Pro worker application."),
+});
 
 function PendingPage() {
   const worker = useStore((s) => s.worker);

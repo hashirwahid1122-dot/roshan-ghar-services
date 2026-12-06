@@ -8,8 +8,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { actions, useStore } from "@/lib/store";
 import { CreditCard, Wallet, Banknote, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/payment-methods")({ component: PaymentMethods });
+export const Route = createFileRoute("/payment-methods")({
+  component: PaymentMethods,
+  head: () => routeMetadata("Payment Methods | KaamConnect", "Manage the payment methods available for KaamConnect service bookings."),
+});
 
 const icon = (t: string) => t === "card" ? CreditCard : t === "cash" ? Banknote : Wallet;
 

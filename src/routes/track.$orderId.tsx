@@ -6,8 +6,12 @@ import { actions, useStore } from "@/lib/store";
 import { Phone, MessageCircle, MapPin, CheckCircle2, Circle, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoogleMapView, navigateTo } from "@/components/GoogleMap";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/track/$orderId")({ component: TrackPage });
+export const Route = createFileRoute("/track/$orderId")({
+  component: TrackPage,
+  head: () => routeMetadata("Track Your Booking | KaamConnect", "Follow your KaamConnect booking status, service location, and professional updates."),
+});
 
 const steps: Array<{ key: any; label: string }> = [
   { key: "pending", label: "Booking received" },

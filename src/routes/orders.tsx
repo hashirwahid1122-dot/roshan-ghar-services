@@ -3,8 +3,12 @@ import { Shell } from "@/components/Shell";
 import { getCategory, getProvider } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { ClipboardList, ChevronRight } from "lucide-react";
+import { routeMetadata } from "@/lib/route-metadata";
 
-export const Route = createFileRoute("/orders")({ component: OrdersPage });
+export const Route = createFileRoute("/orders")({
+  component: OrdersPage,
+  head: () => routeMetadata("Your Bookings | KaamConnect", "Review and track your home service bookings with KaamConnect."),
+});
 
 const statusLabel: Record<string, { label: string; color: string }> = {
   pending: { label: "Pending", color: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
