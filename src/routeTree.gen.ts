@@ -9,78 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as PaymentMethodsRouteImport } from './routes/payment-methods'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as FavoritesRouteImport } from './routes/favorites'
-import { Route as EmergencyRouteImport } from './routes/emergency'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AddressesRouteImport } from './routes/addresses'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkerIndexRouteImport } from './routes/worker.index'
-import { Route as WorkerSignupRouteImport } from './routes/worker.signup'
-import { Route as WorkerPendingRouteImport } from './routes/worker.pending'
-import { Route as WorkerLoginRouteImport } from './routes/worker.login'
-import { Route as WorkerJobsRouteImport } from './routes/worker.jobs'
-import { Route as WorkerEarningsRouteImport } from './routes/worker.earnings'
-import { Route as TrackOrderIdRouteImport } from './routes/track.$orderId'
-import { Route as ServicesCategoryRouteImport } from './routes/services.$category'
-import { Route as ProviderIdRouteImport } from './routes/provider.$id'
-import { Route as ChatOrderIdRouteImport } from './routes/chat.$orderId'
+import { Route as AddressesRouteImport } from './routes/addresses'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as EmergencyRouteImport } from './routes/emergency'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PaymentMethodsRouteImport } from './routes/payment-methods'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as BookProviderIdRouteImport } from './routes/book.$providerId'
+import { Route as ChatOrderIdRouteImport } from './routes/chat.$orderId'
+import { Route as ProviderIdRouteImport } from './routes/provider.$id'
+import { Route as ServicesCategoryRouteImport } from './routes/services.$category'
+import { Route as TrackOrderIdRouteImport } from './routes/track.$orderId'
+import { Route as WorkerIndexRouteImport } from './routes/worker.index'
+import { Route as WorkerEarningsRouteImport } from './routes/worker.earnings'
+import { Route as WorkerJobsRouteImport } from './routes/worker.jobs'
+import { Route as WorkerLoginRouteImport } from './routes/worker.login'
+import { Route as WorkerPendingRouteImport } from './routes/worker.pending'
+import { Route as WorkerSignupRouteImport } from './routes/worker.signup'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentMethodsRoute = PaymentMethodsRouteImport.update({
-  id: '/payment-methods',
-  path: '/payment-methods',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersRoute = OrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificationsRoute = NotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FavoritesRoute = FavoritesRouteImport.update({
-  id: '/favorites',
-  path: '/favorites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmergencyRoute = EmergencyRouteImport.update({
-  id: '/emergency',
-  path: '/emergency',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AddressesRoute = AddressesRouteImport.update({
@@ -88,54 +43,59 @@ const AddressesRoute = AddressesRouteImport.update({
   path: '/addresses',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerIndexRoute = WorkerIndexRouteImport.update({
-  id: '/worker/',
-  path: '/worker/',
+const EmergencyRoute = EmergencyRouteImport.update({
+  id: '/emergency',
+  path: '/emergency',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerSignupRoute = WorkerSignupRouteImport.update({
-  id: '/worker/signup',
-  path: '/worker/signup',
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerPendingRoute = WorkerPendingRouteImport.update({
-  id: '/worker/pending',
-  path: '/worker/pending',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerLoginRoute = WorkerLoginRouteImport.update({
-  id: '/worker/login',
-  path: '/worker/login',
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerJobsRoute = WorkerJobsRouteImport.update({
-  id: '/worker/jobs',
-  path: '/worker/jobs',
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerEarningsRoute = WorkerEarningsRouteImport.update({
-  id: '/worker/earnings',
-  path: '/worker/earnings',
+const PaymentMethodsRoute = PaymentMethodsRouteImport.update({
+  id: '/payment-methods',
+  path: '/payment-methods',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrackOrderIdRoute = TrackOrderIdRouteImport.update({
-  id: '/track/$orderId',
-  path: '/track/$orderId',
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
-  id: '/services/$category',
-  path: '/services/$category',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProviderIdRoute = ProviderIdRouteImport.update({
-  id: '/provider/$id',
-  path: '/provider/$id',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookProviderIdRoute = BookProviderIdRouteImport.update({
+  id: '/book/$providerId',
+  path: '/book/$providerId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatOrderIdRoute = ChatOrderIdRouteImport.update({
@@ -143,9 +103,49 @@ const ChatOrderIdRoute = ChatOrderIdRouteImport.update({
   path: '/chat/$orderId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BookProviderIdRoute = BookProviderIdRouteImport.update({
-  id: '/book/$providerId',
-  path: '/book/$providerId',
+const ProviderIdRoute = ProviderIdRouteImport.update({
+  id: '/provider/$id',
+  path: '/provider/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
+  id: '/services/$category',
+  path: '/services/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackOrderIdRoute = TrackOrderIdRouteImport.update({
+  id: '/track/$orderId',
+  path: '/track/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/worker/',
+  path: '/worker/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerEarningsRoute = WorkerEarningsRouteImport.update({
+  id: '/worker/earnings',
+  path: '/worker/earnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerJobsRoute = WorkerJobsRouteImport.update({
+  id: '/worker/jobs',
+  path: '/worker/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerLoginRoute = WorkerLoginRouteImport.update({
+  id: '/worker/login',
+  path: '/worker/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerPendingRoute = WorkerPendingRouteImport.update({
+  id: '/worker/pending',
+  path: '/worker/pending',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerSignupRoute = WorkerSignupRouteImport.update({
+  id: '/worker/signup',
+  path: '/worker/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -331,74 +331,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment-methods': {
-      id: '/payment-methods'
-      path: '/payment-methods'
-      fullPath: '/payment-methods'
-      preLoaderRoute: typeof PaymentMethodsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders': {
-      id: '/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notifications': {
-      id: '/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/favorites': {
-      id: '/favorites'
-      path: '/favorites'
-      fullPath: '/favorites'
-      preLoaderRoute: typeof FavoritesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/emergency': {
-      id: '/emergency'
-      path: '/emergency'
-      fullPath: '/emergency'
-      preLoaderRoute: typeof EmergencyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/addresses': {
@@ -408,74 +345,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AddressesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/': {
-      id: '/worker/'
-      path: '/worker'
-      fullPath: '/worker/'
-      preLoaderRoute: typeof WorkerIndexRouteImport
+    '/emergency': {
+      id: '/emergency'
+      path: '/emergency'
+      fullPath: '/emergency'
+      preLoaderRoute: typeof EmergencyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/signup': {
-      id: '/worker/signup'
-      path: '/worker/signup'
-      fullPath: '/worker/signup'
-      preLoaderRoute: typeof WorkerSignupRouteImport
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/pending': {
-      id: '/worker/pending'
-      path: '/worker/pending'
-      fullPath: '/worker/pending'
-      preLoaderRoute: typeof WorkerPendingRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/login': {
-      id: '/worker/login'
-      path: '/worker/login'
-      fullPath: '/worker/login'
-      preLoaderRoute: typeof WorkerLoginRouteImport
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/jobs': {
-      id: '/worker/jobs'
-      path: '/worker/jobs'
-      fullPath: '/worker/jobs'
-      preLoaderRoute: typeof WorkerJobsRouteImport
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/earnings': {
-      id: '/worker/earnings'
-      path: '/worker/earnings'
-      fullPath: '/worker/earnings'
-      preLoaderRoute: typeof WorkerEarningsRouteImport
+    '/payment-methods': {
+      id: '/payment-methods'
+      path: '/payment-methods'
+      fullPath: '/payment-methods'
+      preLoaderRoute: typeof PaymentMethodsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/track/$orderId': {
-      id: '/track/$orderId'
-      path: '/track/$orderId'
-      fullPath: '/track/$orderId'
-      preLoaderRoute: typeof TrackOrderIdRouteImport
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$category': {
-      id: '/services/$category'
-      path: '/services/$category'
-      fullPath: '/services/$category'
-      preLoaderRoute: typeof ServicesCategoryRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/provider/$id': {
-      id: '/provider/$id'
-      path: '/provider/$id'
-      fullPath: '/provider/$id'
-      preLoaderRoute: typeof ProviderIdRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book/$providerId': {
+      id: '/book/$providerId'
+      path: '/book/$providerId'
+      fullPath: '/book/$providerId'
+      preLoaderRoute: typeof BookProviderIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat/$orderId': {
@@ -485,11 +429,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatOrderIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/book/$providerId': {
-      id: '/book/$providerId'
-      path: '/book/$providerId'
-      fullPath: '/book/$providerId'
-      preLoaderRoute: typeof BookProviderIdRouteImport
+    '/provider/$id': {
+      id: '/provider/$id'
+      path: '/provider/$id'
+      fullPath: '/provider/$id'
+      preLoaderRoute: typeof ProviderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$category': {
+      id: '/services/$category'
+      path: '/services/$category'
+      fullPath: '/services/$category'
+      preLoaderRoute: typeof ServicesCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track/$orderId': {
+      id: '/track/$orderId'
+      path: '/track/$orderId'
+      fullPath: '/track/$orderId'
+      preLoaderRoute: typeof TrackOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/': {
+      id: '/worker/'
+      path: '/worker'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/earnings': {
+      id: '/worker/earnings'
+      path: '/worker/earnings'
+      fullPath: '/worker/earnings'
+      preLoaderRoute: typeof WorkerEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/jobs': {
+      id: '/worker/jobs'
+      path: '/worker/jobs'
+      fullPath: '/worker/jobs'
+      preLoaderRoute: typeof WorkerJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/login': {
+      id: '/worker/login'
+      path: '/worker/login'
+      fullPath: '/worker/login'
+      preLoaderRoute: typeof WorkerLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/pending': {
+      id: '/worker/pending'
+      path: '/worker/pending'
+      fullPath: '/worker/pending'
+      preLoaderRoute: typeof WorkerPendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/signup': {
+      id: '/worker/signup'
+      path: '/worker/signup'
+      fullPath: '/worker/signup'
+      preLoaderRoute: typeof WorkerSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
