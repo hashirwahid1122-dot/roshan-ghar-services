@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 
 
@@ -35,7 +36,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -84,8 +85,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "KaamConnect — Trusted Home Services in Pakistan" },
       { name: "twitter:description", content: "Book verified electricians, plumbers, AC technicians, cleaners and more across Pakistan. Fast, affordable, trusted." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1800e62e-724e-4e06-aad1-6c5b78c450fb/id-preview-843db4aa--0e624223-84cb-4bc4-bed4-5430224b8075.lovable.app-1779435978076.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1800e62e-724e-4e06-aad1-6c5b78c450fb/id-preview-843db4aa--0e624223-84cb-4bc4-bed4-5430224b8075.lovable.app-1779435978076.png" },
     ],
     links: [
       {
